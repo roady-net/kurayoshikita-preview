@@ -13453,27 +13453,38 @@ a.adm-file:hover span {
    地域とつながる：地域のみなさんへ（教室・イベント）
    ========================================= */
 .cm-classes {
-    margin: 50px 0 10px;
-    padding: 40px 28px 32px;
-    background: #f0f7f4;
-    border-radius: 16px;
     scroll-margin-top: 100px;
 }
 
-.cm-classes h2 {
-    margin-bottom: 14px;
+/* 見出し：ページ共通の h2（Check! 付き）の飾りは使わない */
+.entry-content .cm-classes h2.cm-classes-title {
+    display: block;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+}
+
+.entry-content .cm-classes h2.cm-classes-title::before {
+    display: none;
+}
+
+.cm-classes-en {
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    margin: 0 0 6px;
 }
 
 .cm-classes-catch {
-    font-size: 22px;
     font-weight: 700;
-    color: var(--c-green);
-    margin: 0 0 10px;
+    line-height: 1.4;
 }
 
 .cm-classes-lead {
     line-height: 1.9;
-    margin: 0 0 26px;
+    margin: 0;
 }
 
 .cm-class-grid {
@@ -13645,22 +13656,93 @@ a.cm-class:hover .cm-class-arrow {
 }
 
 @media (max-width: 600px) {
-    .cm-classes {
-        padding: 28px 16px 20px;
-        margin-left: -4px;
-        margin-right: -4px;
-    }
-
-    .cm-classes-catch {
-        font-size: 19px;
-    }
-
     .cm-class-grid {
         grid-template-columns: 1fr;
     }
 
     .cm-class-img {
         aspect-ratio: 16 / 9;
+    }
+}
+
+/* 見出し：深緑の帯（トップページのバナーと同じ色づかい）。カードを帯に少し重ねる */
+.cm-classes {
+    margin: 60px 0 20px;
+}
+
+.cm-classes-head {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-green);
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px 40px 96px;
+}
+
+.cm-classes-head::after {
+    content: "Join us!";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-family: var(--font-hand);
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(255, 213, 79, 0.18);
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+.cm-classes-en {
+    color: var(--c-accent);
+}
+
+.entry-content .cm-classes h2.cm-classes-title {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.cm-classes-catch {
+    font-size: 30px;
+    color: #fff;
+    margin: 0 0 14px;
+}
+
+.cm-classes-lead {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cm-classes .cm-class-grid {
+    position: relative;
+    margin-top: -64px;
+    padding: 0 20px;
+}
+
+.cm-classes .cm-class {
+    box-shadow: 0 6px 18px rgba(37, 74, 59, 0.14);
+}
+
+@media (max-width: 600px) {
+    .cm-classes-head {
+        padding: 28px 20px 84px;
+    }
+
+    .cm-classes-head::after {
+        font-size: 40px;
+        right: 12px;
+        top: 16px;
+    }
+
+    .cm-classes-catch {
+        font-size: 21px;
+    }
+
+    .cm-classes .cm-class-grid {
+        padding: 0 10px;
     }
 }
 
@@ -13913,9 +13995,11 @@ a.cm-class:hover .cm-class-arrow {
                                             </div>
 
 <section class="cm-classes" id="classes">
-        <h2>地域のみなさんへ</h2>
-        <p class="cm-classes-catch">倉北で、学ぼう。楽しもう。</p>        <p class="adm-preview-note">見本の表示です。写真は仮のものです。バスケットボールの紹介文は仮の文章です。料理教室のリンク先は「最近の活動」にある参加者募集の記事です。</p>
-        <p class="cm-classes-lead">倉吉北高校では、地域の子どもたちを対象としたさまざまな教室を開催しています。スポーツや料理などを通して、高校生や先生たちと一緒に楽しく学んでみませんか？</p>
+        <div class="cm-classes-head">
+            <p class="cm-classes-en" aria-hidden="true">FOR NEIGHBORS</p>
+            <h2 class="cm-classes-title">地域のみなさんへ</h2>
+            <p class="cm-classes-catch">倉北で、学ぼう。楽しもう。</p>            <p class="cm-classes-lead">倉吉北高校では、地域の子どもたちを対象としたさまざまな教室を開催しています。スポーツや料理などを通して、高校生や先生たちと一緒に楽しく学んでみませんか？</p>        </div>
+
         <div class="cm-class-grid">
                         <a class="cm-class" href="https://sgrum.com/web/kurakita-united2024/" target="_blank" rel="noopener">
                 <div class="cm-class-img">
