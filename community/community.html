@@ -13454,7 +13454,7 @@ a.adm-file:hover span {
    ========================================= */
 .cm-classes {
     margin: 50px 0 10px;
-    padding: 40px 36px 36px;
+    padding: 40px 28px 32px;
     background: #f0f7f4;
     border-radius: 16px;
     scroll-margin-top: 100px;
@@ -13574,7 +13574,7 @@ a.cm-class:hover {
 .cm-class-info {
     width: 100%;
     font-size: 12px;
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     border-top: 1px dashed var(--c-line);
 }
 
@@ -13599,27 +13599,43 @@ a.cm-class:hover {
 }
 
 .cm-class-more {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
     margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--c-line);
     font-size: 13px;
     font-weight: bold;
+    line-height: 1.5;
     color: var(--c-green);
 }
 
 .cm-class-ext {
-    font-size: 10px;
+    display: block;
+    font-size: 11px;
     font-weight: normal;
     color: var(--c-gray);
-    border: 1px solid var(--c-line);
-    border-radius: 3px;
-    padding: 0 5px;
 }
 
-a.cm-class:hover .cm-class-more {
-    text-decoration: underline;
+.cm-class-arrow {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--c-green);
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+a.cm-class:hover .cm-class-arrow {
+    background: var(--c-green);
+    color: #fff;
 }
 
 @media (max-width: 1024px) {
@@ -13641,6 +13657,10 @@ a.cm-class:hover .cm-class-more {
 
     .cm-class-grid {
         grid-template-columns: 1fr;
+    }
+
+    .cm-class-img {
+        aspect-ratio: 16 / 9;
     }
 }
 
@@ -13904,7 +13924,10 @@ a.cm-class:hover .cm-class-more {
                                         <p class="cm-class-name">プレパレーションサッカースクール</p>
                     <p class="cm-class-intro">中学校のサッカー部に所属する選手を対象としたスクール。サッカーを楽しみながら、さらなる成長を目指します。</p>                                        <dl class="cm-class-info">
                                                                         <div><dt>運営</dt><dd>NPO法人倉北ユナイテッド</dd></div>                    </dl>
-                                                            <span class="cm-class-more">教室の詳細・お問い合わせ<span class="cm-class-ext">外部サイト</span><span aria-hidden="true">&rarr;</span></span>
+                                                            <span class="cm-class-more">
+                        <span class="cm-class-more-text">教室の詳細・お問い合わせ<span class="cm-class-ext">外部サイトが開きます</span></span>
+                        <span class="cm-class-arrow" aria-hidden="true">&#8599;</span>
+                    </span>
                                     </div>
             </a>
                         <a class="cm-class" href="https://www.instagram.com/" target="_blank" rel="noopener">
@@ -13912,7 +13935,10 @@ a.cm-class:hover .cm-class-more {
                     <img src="assets/cm_collaboration.jpg" alt="" loading="lazy">                    <span class="cm-class-en">BASKETBALL</span>                </div>
                 <div class="cm-class-body">
                                         <p class="cm-class-name">バスケットボール教室</p>
-                    <p class="cm-class-intro">バスケットボールを通して、体を動かす楽しさや仲間とプレーする喜びを体験する教室です。</p>                                                            <span class="cm-class-more">教室の詳細はこちら<span class="cm-class-ext">外部サイト</span><span aria-hidden="true">&rarr;</span></span>
+                    <p class="cm-class-intro">バスケットボールを通して、体を動かす楽しさや仲間とプレーする喜びを体験する教室です。</p>                                                            <span class="cm-class-more">
+                        <span class="cm-class-more-text">教室の詳細はこちら<span class="cm-class-ext">外部サイトが開きます</span></span>
+                        <span class="cm-class-arrow" aria-hidden="true">&#8599;</span>
+                    </span>
                                     </div>
             </a>
                         <a class="cm-class" href="https://kurayoshikita-h.ed.jp/petit-chef/">
@@ -13920,7 +13946,10 @@ a.cm-class:hover .cm-class-more {
                     <img src="assets/cm_food.jpg" alt="" loading="lazy">                    <span class="cm-class-en">COOKING</span>                </div>
                 <div class="cm-class-body">
                                         <p class="cm-class-name">料理教室 Petit Chef（ペティシェフ）</p>
-                    <p class="cm-class-intro">小学4年生から中学3年生を対象とした料理教室。調理科の高校生と一緒に、料理を作る楽しさや食べる喜びを体験します。</p>                                                            <span class="cm-class-more">教室の詳細はこちら<span aria-hidden="true">&rarr;</span></span>
+                    <p class="cm-class-intro">小学4年生から中学3年生を対象とした料理教室。調理科の高校生と一緒に、料理を作る楽しさや食べる喜びを体験します。</p>                                                            <span class="cm-class-more">
+                        <span class="cm-class-more-text">教室の詳細はこちら</span>
+                        <span class="cm-class-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
                                     </div>
             </a>
                     </div>
