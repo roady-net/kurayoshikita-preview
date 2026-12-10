@@ -5451,6 +5451,53 @@ Text Domain: kurayoshi-kita
     }
 }
 
+
+.cm-banner-body { z-index: 2; }
+.cm-banner-btn:hover {
+    transform: translateX(4px);
+}
+
+/* バナー全体をクリックできるようにする（ボタンは前面に出す） */
+.cm-banner-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.cm-banner-body {
+    pointer-events: none;
+}
+
+.cm-banner-body a {
+    pointer-events: auto;
+}
+
+.cm-banner:hover .cm-banner-btn:not(.cm-banner-btn--sub) {
+    transform: translateX(4px);
+}
+
+.cm-banner-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cm-banner-btn {
+    text-decoration: none;
+}
+
+.cm-banner-btn--sub {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 11px 24px;
+}
+
+.cm-banner-btn--sub:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
 </style>
 <style data-src="subpage.css">
 /* =========================================
@@ -13401,6 +13448,202 @@ a.adm-file:hover span {
     }
 }
 
+
+/* =========================================
+   地域とつながる：地域のみなさんへ（教室・イベント）
+   ========================================= */
+.cm-classes {
+    margin: 50px 0 10px;
+    padding: 40px 36px 36px;
+    background: #f0f7f4;
+    border-radius: 16px;
+    scroll-margin-top: 100px;
+}
+
+.cm-classes h2 {
+    margin-bottom: 14px;
+}
+
+.cm-classes-catch {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c-green);
+    margin: 0 0 10px;
+}
+
+.cm-classes-lead {
+    line-height: 1.9;
+    margin: 0 0 26px;
+}
+
+.cm-class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cm-class {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    text-decoration: none;
+    color: var(--c-text);
+    box-shadow: 0 2px 8px rgba(37, 74, 59, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+a.cm-class:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 74, 59, 0.15);
+}
+
+.cm-class-img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--c-green);
+    overflow: hidden;
+}
+
+.cm-class-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cm-class-en {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--c-green);
+    background: var(--c-accent);
+    border-radius: 4px;
+    padding: 3px 10px;
+}
+
+.cm-class-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 16px 18px 18px;
+}
+
+.cm-class-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+    color: var(--c-gray);
+    background: #eee;
+}
+
+.cm-class-status.is-open,
+.cm-class-status.is-always {
+    color: #fff;
+    background: var(--c-green);
+}
+
+.cm-class-status.is-soon {
+    color: var(--c-green);
+    background: var(--c-accent-light);
+}
+
+.cm-class-name {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--c-green);
+    margin: 0 0 8px;
+}
+
+.cm-class-intro {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.cm-class-info {
+    width: 100%;
+    font-size: 12px;
+    margin: 0 0 14px;
+    border-top: 1px dashed var(--c-line);
+}
+
+.cm-class-info div {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--c-line);
+}
+
+.cm-class-info dt {
+    flex-shrink: 0;
+    width: 3em;
+    font-weight: bold;
+    color: var(--c-green);
+}
+
+.cm-class-info dd {
+    margin: 0;
+    color: var(--c-gray);
+    line-height: 1.6;
+}
+
+.cm-class-more {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--c-green);
+}
+
+.cm-class-ext {
+    font-size: 10px;
+    font-weight: normal;
+    color: var(--c-gray);
+    border: 1px solid var(--c-line);
+    border-radius: 3px;
+    padding: 0 5px;
+}
+
+a.cm-class:hover .cm-class-more {
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .cm-class-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cm-classes {
+        padding: 28px 16px 20px;
+        margin-left: -4px;
+        margin-right: -4px;
+    }
+
+    .cm-classes-catch {
+        font-size: 19px;
+    }
+
+    .cm-class-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 <meta name="msapplication-TileImage" content="assets/03669b4edd08.jpg" />
 </head>
@@ -13649,6 +13892,44 @@ a.adm-file:hover span {
                         </a>
                                             </div>
 
+    <section class="cm-classes" id="classes">
+        <h2>地域のみなさんへ</h2>
+        <p class="cm-classes-catch">倉北で、学ぼう。楽しもう。</p>        <p class="adm-preview-note">見本の表示です。写真・紹介文・対象・募集状況は仮のものです（学校からいただいた内容に差し替えます）。</p>
+        <p class="cm-classes-lead">倉吉北高校では、地域の子どもたちや保護者の方が参加できる教室・イベントを開いています。くわしい日程や申し込み方法は、各教室のページをご覧ください。</p>
+        <div class="cm-class-grid">
+                        <a class="cm-class" href="https://sgrum.com/web/kurakita-united2024/" target="_blank" rel="noopener">
+                <div class="cm-class-img">
+                    <img src="assets/cm_volunteer.jpg" alt="" loading="lazy">                    <span class="cm-class-en">SOCCER</span>                </div>
+                <div class="cm-class-body">
+                    <span class="cm-class-status is-open">募集中</span>                    <p class="cm-class-name">プレパレーションサッカースクール</p>
+                    <p class="cm-class-intro">倉北のグラウンドで、サッカーの基礎を楽しく学べるスクールです。</p>                                        <dl class="cm-class-info">
+                        <div><dt>対象</dt><dd>小学生</dd></div>                                                <div><dt>運営</dt><dd>NPO法人倉北ユナイテッド</dd></div>                    </dl>
+                                                            <span class="cm-class-more">詳しく見る<span class="cm-class-ext">外部サイト</span><span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+            </a>
+                        <a class="cm-class" href="https://www.instagram.com/" target="_blank" rel="noopener">
+                <div class="cm-class-img">
+                    <img src="assets/cm_collaboration.jpg" alt="" loading="lazy">                    <span class="cm-class-en">BASKETBALL</span>                </div>
+                <div class="cm-class-body">
+                    <span class="cm-class-status is-soon">次回準備中</span>                    <p class="cm-class-name">バスケットボール教室</p>
+                    <p class="cm-class-intro">バスケットボール部の生徒と一緒に、ボールに親しむ教室です。</p>                                        <dl class="cm-class-info">
+                        <div><dt>対象</dt><dd>小学生</dd></div>                                                                    </dl>
+                                                            <span class="cm-class-more">詳しく見る<span class="cm-class-ext">外部サイト</span><span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+            </a>
+                        <a class="cm-class" href="https://kurayoshikita-h.ed.jp/petit-chef/">
+                <div class="cm-class-img">
+                    <img src="assets/cm_food.jpg" alt="" loading="lazy">                    <span class="cm-class-en">COOKING</span>                </div>
+                <div class="cm-class-body">
+                    <span class="cm-class-status is-soon">次回準備中</span>                    <p class="cm-class-name">プチシェフ料理教室</p>
+                    <p class="cm-class-intro">調理科の先生・生徒と一緒に、料理を作って味わう教室です。</p>                                        <dl class="cm-class-info">
+                        <div><dt>対象</dt><dd>小学生と保護者</dd></div>                                                                    </dl>
+                                                            <span class="cm-class-more">詳しく見る<span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+            </a>
+                    </div>
+    </section>
+    
                     <h3>最近の活動</h3>
                                         <div class="cm-card-grid">
                             <a href="https://kurayoshikita-h.ed.jp/%e8%aa%bf%e7%90%86%e7%a7%91%e3%83%bb%e5%a4%a7%e5%b1%b1%e3%81%b8%e6%a0%a1%e5%a4%96%e5%ad%a6%e7%bf%92/" class="cm-card">
@@ -13711,6 +13992,7 @@ a.adm-file:hover span {
                         <li class=""><a href="community-food.html">食と地域</a></li>
                         <li class=""><a href="community-generations.html">子ども・世代間交流</a></li>
                         <li class=""><a href="community-collaboration.html">地域・企業との協働</a></li>
+                        <li><a href="community.html#classes">地域の教室・イベント</a></li>
                     </ul>
     </div>
                             <div class="widget widget_side_banners">
