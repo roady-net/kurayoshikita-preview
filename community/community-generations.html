@@ -5451,6 +5451,25 @@ Text Domain: kurayoshi-kita
     }
 }
 
+
+ /* PC幅でも狭めの画面（1025〜1279px）では、メニューが2行に折り返さないよう間隔と文字を詰める */
+ @media (min-width: 1025px) and (max-width: 1279px) {
+     .gnav-inner {
+         gap: 18px;
+     }
+
+     .gnav-item {
+         font-size: 13px;
+         letter-spacing: 0;
+         white-space: nowrap;
+     }
+
+     .logo {
+         margin-right: 20px;
+     }
+ }
+
+
 </style>
 <style data-src="subpage.css">
 /* =========================================
@@ -13531,7 +13550,32 @@ a.adm-file:hover span {
                                             <a href="https://kurayoshikita-h.ed.jp/life/#tab-sports" class="ml-item"><span>球技大会/運動会</span><span class="ml-arrow">→</span></a>
                                             <a href="https://kurayoshikita-h.ed.jp/life/#tab-trip" class="ml-item"><span>修学旅行</span><span class="ml-arrow">→</span></a>
                                             <a href="https://kurayoshikita-h.ed.jp/life/#tab-ranking" class="ml-item"><span>在校生インタビュー</span><span class="ml-arrow">→</span></a>
-<a href="community.html" class="ml-item"><span>地域とつながる</span><span class="ml-arrow">→</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gnav-item has-sub" onclick="toggleSubmenu(this, event)">
+                            地域とつながる
+                            <span class="sp-toggle-btn"></span>
+                            <div class="mega-menu">
+                                <div class="mega-inner">
+                                    <div class="mega-visual">
+                                        <div class="mega-visual-img"><img
+                                                src="assets/cm_banner.jpg" alt="地域とつながる">
+                                        </div>
+                                        <span class="mv-caption">地域とともに</span>
+                                    </div>
+                                    <div class="mega-links-wrap">
+                                        <p class="ml-title">COMMUNITY</p>
+                                        <div class="mega-links">
+                                            <a href="community.html" class="ml-item"><span>活動の紹介</span><span class="ml-arrow">→</span></a>
+                                            <a href="community-volunteer.html" class="ml-item"><span>地域交流・ボランティア</span><span class="ml-arrow">→</span></a>
+                                            <a href="community-food.html" class="ml-item"><span>食と地域</span><span class="ml-arrow">→</span></a>
+                                            <a href="community-generations.html" class="ml-item"><span>子ども・世代間交流</span><span class="ml-arrow">→</span></a>
+                                            <a href="community-collaboration.html" class="ml-item"><span>地域・企業との協働</span><span class="ml-arrow">→</span></a>
+                                            <a href="community.html#classes" class="ml-item"><span>地域の教室・イベント</span><span class="ml-arrow">→</span></a>
                                         </div>
                                     </div>
                                 </div>
