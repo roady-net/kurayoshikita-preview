@@ -13274,6 +13274,190 @@ a.adm-file:hover span {
 }
 
 /* =========================================
+   在校生・保護者の方へ：連絡ツールのカード・登校許可証
+   ========================================= */
+.app-link-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.app-link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 24px 16px 20px;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    text-decoration: none;
+    color: var(--c-text);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+a.app-link-card[href]:not([href="#"]):hover {
+    transform: translateY(-3px);
+    border-color: var(--c-green);
+    box-shadow: 0 8px 20px rgba(37, 74, 59, 0.12);
+}
+
+.app-icon {
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.app-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c-green);
+}
+
+.app-desc {
+    font-size: 13px;
+    color: var(--c-gray);
+}
+
+.app-guide {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #b3261e;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+/* リンクのないカード（BLEND）の案内文 */
+.app-note {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--c-text);
+    background: #f5f7f6;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+/* 出席停止・登校許可証の表 */
+.ts-absence-table th {
+    width: 11em;
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.7;
+}
+
+.ts-absence-table td {
+    padding: 20px 24px;
+    vertical-align: middle;
+}
+
+.ts-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ts-cell p {
+    margin: 0;
+}
+
+.ts-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: var(--c-green);
+}
+
+.ts-who-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--c-green);
+    background: var(--c-accent-light);
+    border: 1px solid var(--c-accent);
+    border-radius: 4px;
+    padding: 1px 8px;
+}
+
+.ts-note {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--c-gray);
+}
+
+.ts-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ts-tags span {
+    font-size: 13px;
+    line-height: 1.6;
+    background: #f5f7f6;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    padding: 2px 12px;
+}
+
+.ts-file-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 8px 18px 8px 10px;
+    border: 1px solid #b3261e;
+    border-radius: 6px;
+    color: #b3261e;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.ts-file-type {
+    font-size: 11px;
+    color: #fff;
+    background: #b3261e;
+    border-radius: 3px;
+    padding: 1px 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.ts-file-btn:hover,
+.ts-file-btn:focus-visible {
+    background: #b3261e;
+    color: #fff;
+}
+
+.ts-file-btn:hover .ts-file-type,
+.ts-file-btn:focus-visible .ts-file-type {
+    background: #fff;
+    color: #b3261e;
+}
+
+@media (max-width: 768px) {
+    .app-link-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ts-absence-table th {
+        width: 100%;
+        white-space: normal;
+    }
+
+    .ts-absence-table td {
+        padding: 16px;
+    }
+}
+
+/* =========================================
    地域とつながる：一覧・カテゴリページ
    ========================================= */
 .cm-lead {
@@ -13402,6 +13586,7 @@ a.adm-file:hover span {
 }
 
 .cm-card-title {
+    word-break: auto-phrase;
     font-size: 14px;
     font-weight: bold;
     line-height: 1.6;
@@ -13466,7 +13651,6 @@ a.adm-file:hover span {
         grid-template-columns: 1fr;
     }
 }
-
 
 /* =========================================
    地域とつながる：地域のみなさんへ（教室・イベント）
@@ -13588,6 +13772,8 @@ a.cm-class:hover {
 }
 
 .cm-class-name {
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
     font-size: 17px;
     font-weight: 700;
     line-height: 1.5;
@@ -13668,7 +13854,8 @@ a.cm-class:hover .cm-class-arrow {
     color: #fff;
 }
 
-@media (max-width: 1024px) {
+/* 1199px 以下は、カードが細くなり教室名が細かく折り返すため2列にする */
+@media (max-width: 1199px) {
     .cm-class-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -14049,7 +14236,7 @@ a.cm-class:hover .cm-class-arrow {
                 <div class="cm-class-img">
                     <img src="assets/cm_volunteer.jpg" alt="" loading="lazy">                    <span class="cm-class-en">SOCCER</span>                </div>
                 <div class="cm-class-body">
-                                        <p class="cm-class-name">プレパレーションサッカースクール</p>
+                                        <p class="cm-class-name">プレパレーション<wbr>サッカー<wbr>スクール</p>
                     <p class="cm-class-intro">中学校のサッカー部に所属する選手を対象としたスクール。サッカーを楽しみながら、さらなる成長を目指します。</p>                                        <dl class="cm-class-info">
                                                                         <div><dt>運営</dt><dd>NPO法人倉北ユナイテッド</dd></div>                    </dl>
                                                             <span class="cm-class-more">
@@ -14062,7 +14249,7 @@ a.cm-class:hover .cm-class-arrow {
                 <div class="cm-class-img">
                     <img src="assets/cm_collaboration.jpg" alt="" loading="lazy">                    <span class="cm-class-en">BASKETBALL</span>                </div>
                 <div class="cm-class-body">
-                                        <p class="cm-class-name">バスケットボール教室</p>
+                                        <p class="cm-class-name">バスケットボール<wbr>教室</p>
                     <p class="cm-class-intro">バスケットボールを通して、体を動かす楽しさや仲間とプレーする喜びを体験する教室です。</p>                                                            <span class="cm-class-more">
                         <span class="cm-class-more-text">教室の詳細はこちら<span class="cm-class-ext">外部サイトが開きます</span></span>
                         <span class="cm-class-arrow" aria-hidden="true">&#8599;</span>
